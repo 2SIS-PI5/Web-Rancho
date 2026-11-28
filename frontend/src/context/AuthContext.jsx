@@ -54,12 +54,35 @@ export function AuthProvider({ children }) {
         return autenticacao.usuario;
     }
 
-    function logout() {
-        redirecionandoRef.current = false;
-        clearStoredAuth();
-        setUsuario(null);
-        setAcessoNegado("");
-        navigate("/login", { replace: true });
+    async function logout() {
+        // Immediate local cleanup to ensure explicit user logout always clears local session.
+        if (!redirecionandoRef.current) {
+            redirecionandoRef.current = true;
+            clearStoredAuth();
+            setUsuario(null);
+            setAcessoNegado("");
+            navigate("/login", { replace: true });
+        }
+
+        // Capture token before clearing storage to allow server logout to be sent with authorization.
+        const token = (function(){
+            try { return readStoredAuth()?.token || null; } catch { return null; }
+        })();
+
+        // Attempt server-side logout asynchronously using captured token.
+        try {
+            if (token) {
+                await api.post("/login/logout", null, { headers: { Authorization: `Bearer ${token}` } });
+            } else {
+                // No token available; still attempt logout without Authorization header.
+                await api.post("/login/logout");
+            }
+        } catch (error) {
+            // Do not restore local auth on failure. Log and expose a non-blocking message.
+            console.warn("Backend logout failed:", error);
+        } finally {
+            redirecionandoRef.current = false;
+        }
     }
 
     const value = useMemo(() => ({

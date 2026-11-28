@@ -8,6 +8,7 @@
     "build": "vite build",
     "lint": "oxlint",
     "test": "node --test src/services/distancia.test.js",
+    "test:unit": "vitest run",
     "preview": "vite preview"
   },
   "dependencies": {
