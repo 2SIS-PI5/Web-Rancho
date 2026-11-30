@@ -7,7 +7,8 @@ import {
     Pencil,
     Save,
     Eye,
-    EyeOff
+    EyeOff,
+    X
 } from "lucide-react";
 
 import api from "../../services/api";
@@ -427,15 +428,29 @@ function Usuarios() {
 
             {mensagem && (
                 <div className={style.mensagemSucesso} role="status">
-                    <CheckCircle2 size={18} />
+                    <CheckCircle2 size={20} />
                     <span>{mensagem}</span>
+                    <button
+                        type="button"
+                        onClick={() => setMensagem("")}
+                        aria-label="Fechar alerta"
+                    >
+                        <X size={18} />
+                    </button>
                 </div>
             )}
 
             {erro && (
                 <div className={style.mensagemErro} role="alert">
-                    <AlertCircle size={18} />
+                    <AlertCircle size={20} />
                     <span>{erro}</span>
+                    <button
+                        type="button"
+                        onClick={() => setErro("")}
+                        aria-label="Fechar alerta"
+                    >
+                        <X size={18} />
+                    </button>
                 </div>
             )}
         </section>

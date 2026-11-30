@@ -4,7 +4,7 @@ import ModalFuncionario from "./components/ModalFuncionario";
 import ModalExcluirFuncionario from "./components/ModalExcluirFuncionario";
 import api from "../../services/api";
 
-import { Plus, Search } from "lucide-react";
+import { Plus, Search, CheckCircle2, AlertCircle, X } from "lucide-react";
 import { useEffect, useState } from "react";
 
 function Funcionarios() {
@@ -44,6 +44,7 @@ function Funcionarios() {
   const [busca, setBusca] = useState("");
   const [carregando, setCarregando] = useState(true);
   const [erro, setErro] = useState("");
+  const [mensagem, setMensagem] = useState("");
 
   function mapearFuncionario(funcionario) {
     return { ...funcionario, area: funcionario.setor };
@@ -146,10 +147,39 @@ function Funcionarios() {
           ))}
         </div>
       </div>
-      <ModalFuncionario aberto={modalAberto} onFechar={fecharModal} funcionario={funcionarioSelecionado} setores={setores} onSalvo={buscarDados} />
+      <ModalFuncionario aberto={modalAberto} onFechar={fecharModal} funcionario={funcionarioSelecionado} setores={setores} onSalvo={() => { setMensagem(funcionarioSelecionado ? "Funcionário atualizado com sucesso." : "Funcionário criado com sucesso."); buscarDados(); }} onErro={(erro) => setErro(erro)} />
       <ModalExcluirFuncionario aberto={modalExcluirAberto} onFechar={fecharModalExcluir} funcionario={funcionarioExcluir}
-        onConfirmar={async () => { await api.put(`/funcionarios/${funcionarioExcluir.id}/desativar`); await buscarDados(); fecharModalExcluir(); }}
+        onConfirmar={async () => { await api.put(`/funcionarios/${funcionarioExcluir.id}/desativar`); setMensagem("Funcionário deletado com sucesso."); await buscarDados(); fecharModalExcluir(); }}
+        onErro={(erro) => setErro(erro)}
       />
+
+      {mensagem && (
+        <div className={style.mensagemSucesso} role="status">
+          <CheckCircle2 size={20} />
+          <span>{mensagem}</span>
+          <button
+            type="button"
+            onClick={() => setMensagem("")}
+            aria-label="Fechar alerta"
+          >
+            <X size={18} />
+          </button>
+        </div>
+      )}
+
+      {erro && (
+        <div className={style.mensagemErro} role="alert">
+          <AlertCircle size={20} />
+          <span>{erro}</span>
+          <button
+            type="button"
+            onClick={() => setErro("")}
+            aria-label="Fechar alerta"
+          >
+            <X size={18} />
+          </button>
+        </div>
+      )}
     </>
   )
 }

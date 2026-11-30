@@ -208,29 +208,74 @@
 
 .mensagemSucesso,
 .mensagemErro {
-    width: 94%;
-    max-width: 1200px;
-    box-sizing: border-box;
+    position: fixed;
+    top: 24px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 9999;
     display: flex;
-    flex-direction: row;
     align-items: center;
-    gap: 9px;
-    padding: 13px 15px;
-    margin-top: 20px;
-    border-radius: 9px;
-    font-size: 13px;
+    gap: 10px;
+    width: max-content;
+    max-width: calc(100vw - 48px);
+    box-sizing: border-box;
+    padding: 14px 16px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 500;
+    box-shadow: 0 4px 12px rgb(0 0 0 / 12%);
+    animation: aparecerAlerta 0.25s ease-out;
 }
 
 .mensagemSucesso {
-    background-color: #edf8f0;
-    color: #237a3b;
-    border: 1px solid #ccebd4;
+    background-color: #f0fdf4;
+    border: 1px solid #bbf7d0;
+    color: #15803d;
 }
 
 .mensagemErro {
-    background-color: #fff0f0;
-    color: #c62828;
-    border: 1px solid #f3cccc;
+    background-color: #fef2f2;
+    border: 1px solid #fecaca;
+    color: #dc2626;
+}
+
+.mensagemSucesso svg,
+.mensagemErro svg {
+    flex-shrink: 0;
+}
+
+.mensagemSucesso span,
+.mensagemErro span {
+    flex: 1;
+    margin: 0;
+}
+
+.mensagemSucesso button,
+.mensagemErro button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 4px;
+    border: none;
+    background: transparent;
+    color: inherit;
+    cursor: pointer;
+}
+
+.mensagemSucesso button:hover,
+.mensagemErro button:hover {
+    opacity: 0.7;
+}
+
+@keyframes aparecerAlerta {
+    from {
+        opacity: 0;
+        transform: translate(-50%, -10px);
+    }
+    to {
+        opacity: 1;
+        transform: translate(-50%, 0);
+    }
 }
 
 /* RESPONSIVIDADE */

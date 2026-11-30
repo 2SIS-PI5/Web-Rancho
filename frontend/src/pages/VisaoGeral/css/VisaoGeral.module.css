@@ -213,6 +213,10 @@
     font-size: 16px;
 }
 
+.grafico {
+    margin-top: 13px;
+}
+
 .grafico,
 .graficoSetores {
     flex: 1;
