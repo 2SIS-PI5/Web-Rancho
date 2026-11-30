@@ -69,9 +69,10 @@ function mapearGrupos(funcionarios) {
 
 function mapearDatas(detalhes) {
   return detalhes.map((detalhe) => ({
-    id: detalhe.dia,
+    id: `${detalhe.dia}-${detalhe.turno || "DIA"}`,
     diaSemana: detalhe.diaSemana,
     data: formatarData(new Date(`${detalhe.dia}T00:00:00`)),
+    turno: detalhe.turno,
     funcionarios: (detalhe.funcionarios || []).map((funcionario) => ({
       id: funcionario.id,
       nome: funcionario.nome,

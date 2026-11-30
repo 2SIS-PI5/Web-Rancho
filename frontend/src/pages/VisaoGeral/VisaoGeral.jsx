@@ -213,15 +213,28 @@ function VisaoGeral() {
           </Painel>
 
           <Painel titulo="Método de pagamento" className={style.painelAlto}>
-            {possuiValores(metodos, ["valor"]) ? <div className={style.grafico}>
-              <ResponsiveContainer width="100%" height="100%">
-                <PieChart>
-                  <Pie data={metodos} dataKey="valor" nameKey="nome" innerRadius="55%" outerRadius="80%" paddingAngle={2}>
-                    {metodos.map((m) => <Cell key={m.nome} fill={m.cor} />)}
-                  </Pie>
-                  <Tooltip formatter={(v) => formatBRL(v)} />
-                </PieChart>
-              </ResponsiveContainer>
+            {possuiValores(metodos, ["valor"]) ? <div className={style.resumoPagamento}>
+              <div className={style.graficoPizza}>
+                <ResponsiveContainer width="100%" height="100%">
+                  <PieChart>
+                    <Pie data={metodos} dataKey="valor" nameKey="nome" innerRadius="55%" outerRadius="80%" paddingAngle={2}>
+                      {metodos.map((m) => <Cell key={m.nome} fill={m.cor} />)}
+                    </Pie>
+                    <Tooltip formatter={(v) => formatBRL(v)} />
+                  </PieChart>
+                </ResponsiveContainer>
+              </div>
+              <ul className={style.legendaPagamento}>
+                {metodos.map((metodo) => (
+                  <li key={metodo.nome}>
+                    <span className={style.nomeMetodo}>
+                      <span className={style.indicadorMetodo} style={{ backgroundColor: metodo.cor }} />
+                      {metodo.nome}
+                    </span>
+                    <strong>{formatBRL(metodo.valor)}</strong>
+                  </li>
+                ))}
+              </ul>
             </div> : <p className={style.vazio}>Sem dados no período</p>}
           </Painel>
 

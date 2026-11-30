@@ -454,6 +454,10 @@
     color: #f04a00;
 }
 
+.tpViaPix {
+    color: rgba(127, 9, 223, 0.919);
+}
+
 .tpStatus {
     display: flex;
     height: 100%;
@@ -745,6 +749,16 @@
 .diaDaSemana {
     font-size: 18px;
     font-weight: 600;
+}
+
+.etiquetaTurno {
+    padding: 4px 9px;
+    border-radius: 999px;
+    background: #fff1e8;
+    color: #c2410c;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1;
 }
 
 .diaDaEscala {

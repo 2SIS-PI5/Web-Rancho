@@ -59,7 +59,7 @@ function Escala() {
   const [funcionarios, setFuncionarios] = useState([]);
   const [escalas, setEscalas] = useState([]);
   const [carregando, setCarregando] = useState(true);
-  const [salvando, setSalvando] = useState(false);
+  const [salvandoPor, setSalvandoPor] = useState({});
   const [removendo, setRemovendo] = useState(null);
   const [erro, setErro] = useState("");
   const [sucesso, setSucesso] = useState("");
@@ -117,7 +117,8 @@ function Escala() {
   }, [sucesso]);
 
   async function salvarEscala(escala) {
-    setSalvando(true);
+    const chave = escala.id || `novo-${escala.dataEscala}-${escala.turno}`;
+    setSalvandoPor((prev) => ({ ...prev, [chave]: true }));
     setErro("");
     setSucesso("");
 
@@ -152,7 +153,11 @@ function Escala() {
       return false;
 
     } finally {
-      setSalvando(false);
+      setSalvandoPor((prev) => {
+        const novo = { ...prev };
+        delete novo[chave];
+        return novo;
+      });
     }
   }
 
@@ -223,7 +228,11 @@ function Escala() {
 
     try {
       for (const escala of escalasDaData) {
-        await api.delete(`/escala/${escala.id}`);
+        try {
+          await api.delete(`/escala/${escala.id}`);
+        } catch (error) {
+          throw error;
+        }
       }
 
       await buscarDados();
@@ -234,11 +243,10 @@ function Escala() {
 
       setSucesso("Escala excluída com sucesso!");
     } catch (error) {
-      setErro(
-        mensagemErro(error, "Não foi possível excluir a escala.")
-      );
-
       await buscarDados();
+      
+      const mensagem = mensagemErro(error, "Não foi possível excluir a escala.");
+      setErro(mensagem);
     }
   }
 
@@ -411,7 +419,7 @@ function Escala() {
             areas={areasDaEscala(escala)}
             onSalvar={salvarEscala}
             removendo={removendo}
-            salvando={salvando}
+            salvando={salvandoPor[escala.id ?? `novo-${escala.dataEscala}-${escala.turno}`] || false}
           />
         ))}
       </div>

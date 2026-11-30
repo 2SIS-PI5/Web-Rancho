@@ -4,6 +4,7 @@ import { formatBRL } from "../../../utils/formatadores";
 
 function LinhaPagamento({ item }) {
   const dias = item.dias || [];
+  const pagamentoPix = item.via?.toUpperCase().includes("PIX");
 
   return (
     <div className={style.tpRow}>
@@ -25,7 +26,7 @@ function LinhaPagamento({ item }) {
         {formatBRL(item.valor)}
       </div>
 
-      <div className={style.tpVia}>
+      <div className={`${style.tpVia} ${pagamentoPix ? style.tpViaPix : ""}`}>
         <Wallet size={17} strokeWidth={1.75} />
         {item.via}
       </div>

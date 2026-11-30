@@ -14,6 +14,9 @@ function ItemData({ data, aberta, onToggle }) {
             {data.diaSemana.replace("-feira", "").replace(/^./, letra => letra.toUpperCase())}
           </p>
           <p className={style.diaDaEscala}>{data.data}</p>
+          {String(data.turno || "").toUpperCase() === "NOITE" && (
+            <span className={style.etiquetaTurno}>Noite</span>
+          )}
         </div>
 
         <div className={style.qtdFuncDropDown}>
