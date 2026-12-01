@@ -21,13 +21,15 @@ body {
 }
 
 .painelLogin {
+    box-sizing: border-box;
     width: 35%;
     height: 90%;
+    padding-inline: clamp(16px, 3vw, 40px);
     background-color: white;
     border-radius: 20px;
     display: flex;
     flex-direction: column;
-    align-items: center;
+    align-items: stretch;
     justify-content: center;
     box-shadow: 0 2px 18px #9e522f7e;
 }
@@ -71,13 +73,19 @@ body {
 }
 
 .titulo h1 {
-    font-size: 27px;
+    font-size: clamp(7px, calc(3.28vw - 2.9px), 27px);
+    line-height: 1.1;
+    white-space: nowrap;
+    max-width: 100%;
     color: #e65005;
     font-weight: 510;
 }
 
 .titulo p {
-    font-size: 18px;
+    font-size: clamp(5px, calc(2.15vw - 2px), 18px);
+    line-height: 1.1;
+    white-space: nowrap;
+    max-width: 100%;
     color: #716d6aef;
     font-weight: 450;
 }
@@ -87,15 +95,10 @@ body {
     height: 37%;
     display: flex;
     flex-direction: column;
-    align-items: center;
+    align-items: stretch;
     justify-content: start;
     gap: 13.2%;
     margin-bottom: 1%;
-}
-
-.input p {
-    align-self: flex-start;
-    margin-left: 6.8%;
 }
 
 .botaoMensagem {
@@ -103,7 +106,7 @@ body {
     height: 23%;
     display: flex;
     flex-direction: column;
-    align-items: center;
+    align-items: stretch;
     justify-content: center;
 }
 

@@ -1,38 +1,43 @@
 
+.input {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 0.7vh;
+}
+
 .input p {
     color: black;
     font-weight: 550;
-    font-size: 16px;
-    margin-top: 0.8vh;
+    font-size: clamp(14px, 1.6vh, 16px);
 }
 
 .containerInput {
-    width: 64.6vh;
+    width: 100%;
     position: relative;
     display: flex;
     align-items: center;
 }
 
 .input input {
-    margin-top: 1.4vh;
     width: 100%;
-    height: 8.3vh;
+    height: clamp(48px, 8vh, 72px);
     border-radius: 12px;
     border: 1.3px solid rgba(0, 0, 0, 0.129);
-    padding: 0 45px 0 15px;
+    padding: 0 clamp(40px, 4vw, 56px) 0 15px;
     box-sizing: border-box;
-    font-size: 16.4px;
+    font-size: clamp(15px, 1.7vh, 17px);
 }
 
 .input input::placeholder {
     font-weight: 480;
-    font-size: 17px;
+    font-size: clamp(14px, 1.7vh, 17px);
 }
 
 .botaoVisualizar {
     position: absolute;
-    right: 15px;
-    top: calc(50% + 0.7vh);
+    right: clamp(10px, 1.5vw, 16px);
+    top: 50%;
     transform: translateY(-50%);
     display: flex;
     align-items: center;
