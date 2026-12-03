@@ -48,7 +48,7 @@ function Login() {
 
                     <div className={style.titulo}>
                         <h1>Rancho do Comanche</h1>
-                        <p>Sistema de Gestão de Pagamentos</p>
+                        <p>Sistema de Gestão de Funcionários</p>
                     </div>
                 </div>
 

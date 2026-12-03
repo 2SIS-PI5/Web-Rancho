@@ -5,7 +5,6 @@
     background-color: #f56715;
     border-radius: 10px;
     cursor: pointer;
-    margin-top: clamp(10px, 2vh, 20px);
     transition: transform 0.2s ease-in-out;
 }
 
